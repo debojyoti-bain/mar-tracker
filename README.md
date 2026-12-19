@@ -1,75 +1,50 @@
-# React + TypeScript + Vite
+# MarTracker — Event-Tagged Activity & Credit Ledger
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, offline-first web application designed for students and professionals to track cumulative Mandatory Additional Requirements (MAR) points, certification credits, and personalized categorical expenses.
 
-Currently, two official plugins are available:
+Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero external runtime UI dependencies.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ⚡ Key Architectural Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Offline-First Resilience:** 100% serverless local persistence via a defensive `localStorage` abstraction layer with automatic schema migration and fallback handling.
+- **Dynamic Multi-Notebook Engine:** Create, manage, and isolate multiple ledgers (e.g., *College MAR Points*, *Personal Groceries*, *Daily Fitness*) with custom domain measurement units (`pts`, `₹`, `kg`, `reps`).
+- **Tactile 3D Keypad:** Configurable quick-add point matrix with physical press animations, custom action builders, and smart naming fallbacks.
+- **Audit Timeline & Academic Clustering:** Chronological grouping by academic year with dynamic subtotal calculations and inline CRUD capability.
+- **Dual-Palette Theming:** Pure AMOLED "Lights Out" pitch-black theme optimized for OLED mobile displays alongside a high-contrast daylight mode.
+- **Zero-Dependency Vector Print Engine:** Native `@media print` audit sheet formatting that strips interactive controls and appends formal verification and faculty sign-off blocks.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack & Systems Design
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Layer | Technology | Architectural Rationale |
+| :--- | :--- | :--- |
+| **Framework** | React 18 + Vite | High-performance SPA with fast HMR |
+| **Type Safety** | TypeScript 5 (Strict) | Compile-time domain enforcement with zero `any` types |
+| **State Machine** | Custom Hook (`useLedger`) | Complete decoupling of UI presentation from storage and business selectors |
+| **Styling** | Vanilla CSS Grid & Flexbox | Zero CSS-in-JS runtime overhead; custom viewport-safe responsive layouts |
+| **Storage** | Browser `localStorage` | Client-side LevelDB storage with sub-millisecond memory caching |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Local Development Setup
 
-```
+### Prerequisites
+- Node.js (v18.0.0 or higher)
+- npm (v9.0.0 or higher)
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Installation
+```bash
+# 1. Clone the repository
+git clone https://github.com/<YOUR_GITHUB_USERNAME>/mar-tracker.git
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# 2. Enter directory
+cd mar-tracker
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 3. Install dependencies
+npm install
 
-```
+# 4. Boot development server
+npm run dev
