@@ -5,7 +5,7 @@
 
 > **🚀 Live Application:** [https://mar-tracker.netlify.app](https://mar-tracker.netlify.app)
 
-A responsive, offline-first web application designed for students and professionals to track cumulative Mandatory Additional Requirements (MAR) points, certification credits, and personalized categorical expenses.
+A responsive, offline-first web application designed for students and professionals to track cumulative Mandatory Additional Requirements (MAR) points, certification credits, and categorical expenses.
 
 Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero external runtime UI dependencies.
 
@@ -22,34 +22,32 @@ Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero 
 
 ---
 
-## 🛠️ Tech Stack & Systems Design
-
-| Layer | Technology | Architectural Rationale |
-| :--- | :--- | :--- |
-| **Framework** | React 18 + Vite | High-performance SPA with fast HMR |
-| **Type Safety** | TypeScript 5 (Strict) | Compile-time domain enforcement with zero `any` types |
-| **State Machine** | Custom Hook (`useLedger`) | Complete decoupling of UI presentation from storage and business selectors |
-| **Styling** | Vanilla CSS Grid & Flexbox | Zero CSS-in-JS runtime overhead; custom viewport-safe responsive layouts |
-| **Storage** | Browser `localStorage` | Client-side LevelDB storage with sub-millisecond memory caching |
-
----
-
 ## 📐 Data Architecture
 
 ```text
-[ USER INTERACTION ]
-         │
-         ▼
-[ useLedger State Hook ] ◄───► [ localStorage Layer ]
-         │                              │
-         ├─ activeNotebookId            └─ Schema Versioning (_v1)
-         ├─ currentEntries (Filtered)
-         └─ Derived Selectors:
-              ├─ totalPoints (useMemo)
-              └─ groupedEntries (By Academic Year)
-         │
-
-```
-   ┌─────┴──────────────────┐
-   ▼                        ▼
-[ Header & Panoramic Bar ]  [ Timeline & Audit Log ]
+┌─────────────────────────────────────────────────────────────┐
+│                      USER INTERACTION                       │
+│          (Quick-Add Keypad / Inline Edit / Drawer)          │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ (Actions: add, update, switch)
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│             useLedger State Engine (in RAM)                 │
+│  • activeNotebookId (Scope Filter)                          │
+│  • Derived Selectors (useMemo):                             │
+│      ├─ totalPoints (Cumulative Sum)                        │
+│      └─ groupedEntries (Clustered by Academic Year)         │
+└──────────────┬──────────────────────────────▲───────────────┘
+               │ (Persistent Sync)            │ (Lazy Init)
+               ▼                              │
+┌─────────────────────────────────────────────┴───────────────┐
+│              Browser Storage Layer (on Disk)                │
+│  • localStorage LevelDB with Key Versioning (_v1)           │
+│  • Defensive Schema Migration & Corrupted JSON Fallbacks    │
+└─────────────────────────────────────────────────────────────┘
+                               │ (Reactive UI Renders)
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  PRESENTATION LAYER                         │
+│  Header (Panoramic Bar) │ Keypad (3D Grid) │ Audit Timeline │
+└─────────────────────────────────────────────────────────────┘
