@@ -1,5 +1,10 @@
 # MarTracker — Event-Tagged Activity & Credit Ledger
 
+[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen.svg)](https://mar-tracker.netlify.app)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+> **🚀 Live Application:** [https://mar-tracker.netlify.app](https://mar-tracker.netlify.app)
+
 A responsive, offline-first web application designed for students and professionals to track cumulative Mandatory Additional Requirements (MAR) points, certification credits, and personalized categorical expenses.
 
 Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero external runtime UI dependencies.
@@ -43,6 +48,8 @@ Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero 
               ├─ totalPoints (useMemo)
               └─ groupedEntries (By Academic Year)
          │
+
+```
    ┌─────┴──────────────────┐
    ▼                        ▼
 [ Header & Panoramic Bar ]  [ Timeline & Audit Log ]
