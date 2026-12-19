@@ -1,5 +1,6 @@
 // src/App.tsx
 import { useLedger } from './hooks/useLedger';
+import { useTheme } from './hooks/useTheme';
 import { Header } from './components/Header';
 import { QuickAddPanel } from './components/QuickAddPanel';
 import { Timeline } from './components/Timeline';
@@ -17,14 +18,18 @@ export function App() {
     deleteQuickButton,
   } = useLedger();
 
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <div className="app-shell">
       <main className="ledger-container">
-        {/* Top Section: Prominent Total Score */}
+        {/* Top Section: Prominent Total Score & Theme Toggle */}
         <Header 
           totalPoints={totalPoints} 
           entryCount={entries.length} 
           unit="pts" 
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {/* Action Controls: Quick point buttons & custom button builder */}
