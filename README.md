@@ -38,7 +38,7 @@ Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero 
 ### Installation
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/mar-tracker.git
+git clone https://github.com/debojyoti-bain/mar-tracker.git
 
 # 2. Enter directory
 cd mar-tracker
