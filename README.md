@@ -29,30 +29,9 @@ Built with **React 18**, **TypeScript (Strict)**, and **Vanilla CSS** with zero 
 
 ---
 
-## 🚀 Local Development Setup
+## 📐 Data Architecture
 
-### Prerequisites
-- Node.js (v18.0.0 or higher)
-- npm (v9.0.0 or higher)
-
-### Installation
-```bash
-# 1. Clone the repository
-git clone https://github.com/debojyoti-bain/mar-tracker.git
-
-# 2. Enter directory
-cd mar-tracker
-
-# 3. Install dependencies
-npm install
-
-# 4. Boot development server
-npm run dev
-```
-
----
-
-## 📐 Data Architechture
+```text
 [ USER INTERACTION ]
          │
          ▼
@@ -67,19 +46,3 @@ npm run dev
    ┌─────┴──────────────────┐
    ▼                        ▼
 [ Header & Panoramic Bar ]  [ Timeline & Audit Log ]
-
----
-
-## 📄 License
-Save the file: **`Ctrl + S`**.
-
----
-
-#### Step 3: Push it to GitHub
-Run these commands in your VS Code terminal:
-
-```bash
-git add README.md
-git commit -m "docs: add comprehensive architecture readme"
-git push
-```
