@@ -48,3 +48,38 @@ npm install
 
 # 4. Boot development server
 npm run dev
+```
+
+---
+
+## 📐 Data Architechture
+[ USER INTERACTION ]
+         │
+         ▼
+[ useLedger State Hook ] ◄───► [ localStorage Layer ]
+         │                              │
+         ├─ activeNotebookId            └─ Schema Versioning (_v1)
+         ├─ currentEntries (Filtered)
+         └─ Derived Selectors:
+              ├─ totalPoints (useMemo)
+              └─ groupedEntries (By Academic Year)
+         │
+   ┌─────┴──────────────────┐
+   ▼                        ▼
+[ Header & Panoramic Bar ]  [ Timeline & Audit Log ]
+
+---
+
+## 📄 License
+Save the file: **`Ctrl + S`**.
+
+---
+
+#### Step 3: Push it to GitHub
+Run these commands in your VS Code terminal:
+
+```bash
+git add README.md
+git commit -m "docs: add comprehensive architecture readme"
+git push
+```
