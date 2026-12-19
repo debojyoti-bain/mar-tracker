@@ -1,12 +1,21 @@
 // src/App.tsx
+import { useState } from 'react';
 import { useLedger } from './hooks/useLedger';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/Header';
 import { QuickAddPanel } from './components/QuickAddPanel';
 import { Timeline } from './components/Timeline';
+import { Sidebar } from './components/Sidebar';
 
 export function App() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   const {
+    notebooks,
+    activeNotebook,
+    switchNotebook,
+    createNotebook,
+    deleteNotebook,
     entries,
     buttons,
     totalPoints,
@@ -22,17 +31,30 @@ export function App() {
 
   return (
     <div className="app-shell">
+      {/* Slide-out Multi-Notebook Drawer */}
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        notebooks={notebooks}
+        activeNotebookId={activeNotebook.id}
+        onSwitchNotebook={switchNotebook}
+        onCreateNotebook={createNotebook}
+        onDeleteNotebook={deleteNotebook}
+      />
+
       <main className="ledger-container">
-        {/* Top Section: Prominent Total Score & Theme Toggle */}
+        {/* Header with Running Total, Theme Toggle & Hamburger */}
         <Header 
           totalPoints={totalPoints} 
           entryCount={entries.length} 
-          unit="pts" 
+          unit={activeNotebook.unit} 
           theme={theme}
           onToggleTheme={toggleTheme}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
+          notebookName={activeNotebook.name}
         />
 
-        {/* Action Controls: Quick point buttons & custom button builder */}
+        {/* Quick Action Button Keypad */}
         <QuickAddPanel
           buttons={buttons}
           onQuickAdd={(points, title) => addEntry(points, title)}
@@ -40,12 +62,12 @@ export function App() {
           onDeleteButton={(id) => deleteQuickButton(id)}
         />
 
-        {/* Audit Log: Editable Timeline grouped by year */}
+        {/* Audit Timeline */}
         <Timeline
           groups={groupedEntries}
           onUpdateEntry={updateEntry}
           onDeleteEntry={deleteEntry}
-          unit="pts"
+          unit={activeNotebook.unit}
         />
       </main>
     </div>

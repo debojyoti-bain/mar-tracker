@@ -13,6 +13,10 @@ interface HeaderProps {
   readonly theme?: Theme;
   /** Handler to switch themes */
   readonly onToggleTheme?: () => void;
+  /** Handler to open the notebook drawer */
+  readonly onOpenSidebar?: () => void;
+  /** Name of the active notebook */
+  readonly notebookName?: string;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
@@ -21,13 +25,32 @@ export const Header: React.FC<HeaderProps> = ({
   unit = 'pts',
   theme = 'dark',
   onToggleTheme,
+  onOpenSidebar,
+  notebookName,
 }) => {
   return (
     <header className="ledger-header">
       <div className="header-top-bar">
-        <div className="header-brand">
-          <h1 className="app-title">MarTracker</h1>
-          <p className="app-subtitle">Event-Tagged Activity & Credit Ledger</p>
+        <div className="header-left-cluster">
+          {onOpenSidebar && (
+            <button
+              type="button"
+              className="btn-hamburger"
+              onClick={onOpenSidebar}
+              title="Open Notebooks menu"
+              aria-label="Open Notebooks menu"
+            >
+              ☰
+            </button>
+          )}
+
+          <div className="header-brand">
+            <div className="brand-title-wrap">
+              <h1 className="app-title">MarTracker</h1>
+              {notebookName && <span className="notebook-badge">{notebookName}</span>}
+            </div>
+            <p className="app-subtitle">Event-Tagged Activity & Credit Ledger</p>
+          </div>
         </div>
 
         {onToggleTheme && (

@@ -15,7 +15,6 @@ export const Timeline: React.FC<TimelineProps> = ({
   onDeleteEntry,
   unit = 'pts',
 }) => {
-  // Tracks which entry is currently being edited inline
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState('');
   const [editPoints, setEditPoints] = useState('');
@@ -51,14 +50,26 @@ export const Timeline: React.FC<TimelineProps> = ({
   if (groups.length === 0) {
     return (
       <div className="empty-state">
-        <p className="empty-title">No activities recorded yet.</p>
-        <p className="empty-subtitle">Use the quick buttons above to log your first points.</p>
+        <p className="empty-title">No activities recorded in this notebook.</p>
+        <p className="empty-subtitle">Use the quick buttons on the left to log your first points.</p>
       </div>
     );
   }
 
   return (
     <section className="timeline-container">
+      <div className="timeline-top-bar">
+        <h2 className="timeline-heading">Activity Audit Log</h2>
+        <button
+          type="button"
+          className="btn-print"
+          onClick={() => window.print()}
+          title="Print or Save official PDF report"
+        >
+          🖨️ Print Sheet
+        </button>
+      </div>
+
       {groups.map((group) => (
         <div key={group.academicYear} className="year-group">
           <div className="year-header">
@@ -75,7 +86,6 @@ export const Timeline: React.FC<TimelineProps> = ({
               return (
                 <div key={entry.id} className="entry-row">
                   {isEditing ? (
-                    // Inline Edit Form Mode
                     <div className="edit-mode-form">
                       <input
                         type="text"
@@ -114,7 +124,6 @@ export const Timeline: React.FC<TimelineProps> = ({
                       </button>
                     </div>
                   ) : (
-                    // Display Mode
                     <div className="display-mode-row">
                       <div className="entry-info">
                         <span className="entry-title">{entry.title}</span>

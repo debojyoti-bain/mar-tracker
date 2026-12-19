@@ -27,7 +27,7 @@ export const QuickAddPanel: React.FC<QuickAddPanelProps> = ({
   const handleButtonClick = (button: QuickActionButton) => {
     // Prompt the user for an activity or certificate name
     const input = window.prompt(
-      `Logging +${button.points} points for "${button.label}".\nEnter certificate/activity name (or leave empty for default):`
+        `Add +${button.points} (${button.label}):\nEnter description (or leave empty for default):`
     );
 
     // If user didn't hit 'Cancel' in prompt

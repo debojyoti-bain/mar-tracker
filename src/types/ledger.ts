@@ -1,54 +1,71 @@
 // src/types/ledger.ts
 
 /**
- * Core domain entity representing a single MAR activity or certificate log.
+ * Represents an isolated ledger workspace (e.g. "College MAR", "Vegetables")
  */
-export interface LedgerEntry {
-  /** RFC 4122 UUID v4 - Immutable identity */
+export interface Notebook {
+  /** RFC 4122 UUID v4 */
   readonly id: string;
-  /** Activity or certificate title */
-  title: string;
-  /** Points awarded (can be positive integer or float) */
-  points: number;
-  /** Date format: YYYY-MM-DD for native HTML date picker compatibility */
-  date: string;
-  /** Creation epoch timestamp (ms) for deterministic tie-breaker sorting */
+  /** Display title of the notebook */
+  name: string;
+  /** Unit of measurement (e.g., "pts", "₹", "kg", "hrs") */
+  unit: string;
+  /** Creation epoch timestamp (ms) */
   readonly createdAt: number;
 }
 
 /**
- * Preset button configuration for quick point logging.
+ * Core domain entity representing a single logged activity.
+ */
+export interface LedgerEntry {
+  /** RFC 4122 UUID v4 - Immutable identity */
+  readonly id: string;
+  /** Foreign key linking this entry to a specific Notebook */
+  readonly notebookId: string;
+  /** Activity or item title */
+  title: string;
+  /** Points or monetary value */
+  points: number;
+  /** Date format: YYYY-MM-DD */
+  date: string;
+  /** Creation epoch timestamp (ms) */
+  readonly createdAt: number;
+}
+
+/**
+ * Preset button configuration for quick point/amount logging.
  */
 export interface QuickActionButton {
   /** RFC 4122 UUID v4 */
   readonly id: string;
-  /** Display label (e.g., "NPTEL MOOC", "Blood Donation") */
+  /** Foreign key linking this button to a specific Notebook */
+  readonly notebookId: string;
+  /** Display label (e.g., "NPTEL MOOC", "Tomatoes") */
   label: string;
-  /** Point value to assign when clicked */
+  /** Point or currency value */
   points: number;
 }
 
 /**
+ * Payload used when creating a new notebook.
+ */
+export type NewNotebookPayload = Omit<Notebook, 'id' | 'createdAt'>;
+
+/**
  * Payload used when creating a new ledger entry.
- * 'id' and 'createdAt' are generated at runtime by the storage/state engine.
  */
 export type NewLedgerEntryPayload = Omit<LedgerEntry, 'id' | 'createdAt'>;
 
 /**
  * Payload used when updating an existing entry.
- * Only mutable business fields can be updated.
  */
-export type UpdateLedgerEntryPayload = Partial<Omit<LedgerEntry, 'id' | 'createdAt'>>;
+export type UpdateLedgerEntryPayload = Partial<Omit<LedgerEntry, 'id' | 'createdAt' | 'notebookId'>>;
 
 /**
  * Computed aggregation structure for UI rendering.
- * Never stored directly in localStorage; derived at runtime.
  */
 export interface AcademicYearGroup {
-  /** Label for the grouping (e.g., "2024–2025" or "2024") */
   academicYear: string;
-  /** List of entries belonging to this academic year */
   entries: LedgerEntry[];
-  /** Subtotal of all points scored within this academic year */
   subtotal: number;
 }
